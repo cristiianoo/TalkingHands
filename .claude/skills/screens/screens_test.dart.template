@@ -1,0 +1,97 @@
+// Gerado pela skill /screens. TEMPORÁRIO: apagar depois de usar.
+// Renderiza cada separador da app em PNG, em modo claro e escuro, num ecrã
+// do tamanho de um iPhone (390×844 pt @3x) com as fontes reais do SDK.
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:talking_hands/app/app.dart';
+import 'package:talking_hands/app/theme.dart';
+import 'package:talking_hands/shared/widgets/glass_nav_bar.dart';
+
+const _out = String.fromEnvironment('SCREENS_OUT');
+
+/// Separadores a capturar (texto da GlassNavBar → nome do ficheiro).
+/// Acrescenta aqui separadores novos.
+const _tabs = {
+  'Início': 'home',
+  'Gestuário': 'gestuario',
+  'Definições': 'definicoes',
+};
+
+/// Quanto deslizar cada página antes da 2.ª captura (para ver o vidro).
+const _scroll = Offset(0, -300);
+
+Future<void> _loadFonts() async {
+  final dir =
+      '${Platform.environment['HOME']}/development/flutter/bin/cache/'
+      'artifacts/material_fonts';
+  Future<void> load(String family, List<String> files) async {
+    final loader = FontLoader(family);
+    for (final f in files) {
+      loader.addFont(
+        Future.value(ByteData.sublistView(File('$dir/$f').readAsBytesSync())),
+      );
+    }
+    await loader.load();
+  }
+
+  await load('Roboto', [
+    'Roboto-Regular.ttf',
+    'Roboto-Medium.ttf',
+    'Roboto-Bold.ttf',
+  ]);
+  await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
+}
+
+void main() {
+  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('screens ${mode.name}', (tester) async {
+      await _loadFonts();
+      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.devicePixelRatio = 3;
+      tester.view.padding = const FakeViewPadding(top: 141, bottom: 102);
+      addTearDown(tester.view.reset);
+
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      container.read(themeModeProvider.notifier).set(mode);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const TalkingHandsApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final app = find.byType(TalkingHandsApp);
+
+      for (final MapEntry(key: label, value: name) in _tabs.entries) {
+        await tester.tap(
+          find.descendant(
+            of: find.byType(GlassNavBar),
+            matching: find.text(label),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await expectLater(
+          app,
+          matchesGoldenFile('file://$_out/${name}_${mode.name}.png'),
+        );
+
+        final scrollable = find.byType(CustomScrollView);
+        if (scrollable.evaluate().isNotEmpty) {
+          await tester.drag(scrollable.first, _scroll);
+          await tester.pumpAndSettle();
+          await expectLater(
+            app,
+            matchesGoldenFile('file://$_out/${name}_${mode.name}_scroll.png'),
+          );
+          await tester.drag(scrollable.first, -_scroll);
+          await tester.pumpAndSettle();
+        }
+      }
+    });
+  }
+}
