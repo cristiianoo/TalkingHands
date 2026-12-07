@@ -25,5 +25,5 @@ Gera capturas de cada separador da app (estado inicial e depois de deslizar a p�
 ## Limitações a referir
 
 - O motor de testes **não desenha o desfoque nem as sombras desfocadas** como num dispositivo. O vidro parece mais opaco e as sombras mais duras do que na realidade.
-- As capturas usam Roboto. Num iPhone, o Flutter usa a fonte do sistema (San Francisco).
+- As capturas usam a Lexend da app (carregada de `assets/fonts`), tal como no dispositivo.
 - Para validar o aspeto real, usa `flutter run -d linux` ou o servidor MCP `dart` (hot reload e inspetor de widgets).

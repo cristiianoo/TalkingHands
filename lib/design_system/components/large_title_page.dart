@@ -1,6 +1,8 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:talking_hands/design_system/tokens/app_dimensions.dart';
+import 'package:talking_hands/design_system/tokens/app_tokens.dart';
 
 /// Página com título grande que encolhe ao fazer scroll, ao estilo iOS:
 /// o título grande desaparece por baixo de uma barra de vidro, onde surge
@@ -30,7 +32,9 @@ class LargeTitlePage extends StatelessWidget {
           ),
           ...slivers,
           // Espaço para o fim da lista não ficar atrás da barra flutuante.
-          SliverToBoxAdapter(child: SizedBox(height: padding.bottom + 16)),
+          SliverToBoxAdapter(
+            child: SizedBox(height: padding.bottom + AppSpacing.l),
+          ),
         ],
       ),
     );
@@ -46,6 +50,9 @@ class _LargeTitleDelegate extends SliverPersistentHeaderDelegate {
   static const _toolbarHeight = 44.0;
   static const _largeTitleHeight = 56.0;
 
+  /// Espaço de cada lado do título pequeno, para caber um botão de voltar.
+  static const _sideInset = 56.0;
+
   @override
   double get minExtent => topPadding + _toolbarHeight;
 
@@ -59,26 +66,28 @@ class _LargeTitleDelegate extends SliverPersistentHeaderDelegate {
     bool overlapsContent,
   ) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
+    final tokens = context.tokens;
     // 0 = título grande visível; 1 = barra totalmente encolhida.
-    final t = (shrinkOffset / _largeTitleHeight).clamp(0.0, 1.0);
+    final progress = (shrinkOffset / _largeTitleHeight).clamp(0.0, 1.0);
 
     return Stack(
       fit: StackFit.expand,
       children: [
         Opacity(
-          opacity: t,
+          opacity: progress,
           child: ClipRect(
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+              filter: ImageFilter.blur(
+                sigmaX: AppGlass.blur,
+                sigmaY: AppGlass.blur,
+              ),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: theme.scaffoldBackgroundColor.withValues(alpha: 0.7),
+                  color: tokens.background.withValues(
+                    alpha: AppGlass.headerTint,
+                  ),
                   border: Border(
-                    bottom: BorderSide(
-                      color: scheme.outlineVariant.withValues(alpha: 0.5),
-                      width: 0.5,
-                    ),
+                    bottom: BorderSide(color: tokens.outline, width: 0.5),
                   ),
                 ),
               ),
@@ -87,12 +96,12 @@ class _LargeTitleDelegate extends SliverPersistentHeaderDelegate {
         ),
         Positioned(
           top: topPadding,
-          left: 56,
-          right: 56,
+          left: _sideInset,
+          right: _sideInset,
           height: _toolbarHeight,
           child: ExcludeSemantics(
             child: Opacity(
-              opacity: t,
+              opacity: progress,
               child: Center(
                 child: Text(
                   title,
@@ -107,11 +116,11 @@ class _LargeTitleDelegate extends SliverPersistentHeaderDelegate {
           ),
         ),
         Positioned(
-          left: 20,
-          right: 20,
-          bottom: 6,
+          left: AppSpacing.l,
+          right: AppSpacing.l,
+          bottom: AppSpacing.s,
           child: Opacity(
-            opacity: 1 - t,
+            opacity: 1 - progress,
             child: Semantics(
               header: true,
               child: Text(

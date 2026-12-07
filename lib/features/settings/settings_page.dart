@@ -3,8 +3,9 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:talking_hands/app/theme.dart';
-import 'package:talking_hands/shared/widgets/grouped_section.dart';
-import 'package:talking_hands/shared/widgets/large_title_page.dart';
+import 'package:talking_hands/design_system/components/grouped_section.dart';
+import 'package:talking_hands/design_system/components/large_title_page.dart';
+import 'package:talking_hands/design_system/tokens/app_dimensions.dart';
 
 class SettingsPage extends ConsumerWidget {
   const new({super.key});
@@ -21,7 +22,7 @@ class SettingsPage extends ConsumerWidget {
             header: 'Aparência',
             children: [
               Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(AppSpacing.m),
                 child: SizedBox(
                   width: double.infinity,
                   child: CupertinoSlidingSegmentedControl<ThemeMode>(

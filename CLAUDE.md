@@ -2,6 +2,17 @@
 
 App Flutter para aprender Língua Gestual Portuguesa (LGP). Reescrita do projeto de PAP original (FlutterFlow). Roadmap e objetivos no [README.md](README.md).
 
+## Divisão do trabalho (importante)
+
+O Cristiano quer escrever **cerca de metade do código**. O [README.md](README.md) marca cada tarefa com 🧑 (escreve ele), 🤖 (escreve o Claude) ou 🤝 (juntos).
+
+- **Nunca implementar tarefas 🧑**, nem "só para adiantar". Para elas, o Claude:
+  1. cria o ficheiro com a assinatura, a documentação e um `// TODO(tu):` que explica o objetivo e as alternativas;
+  2. sempre que possível, escreve os testes primeiro (a falhar) para servirem de objetivo;
+  3. depois de o Cristiano escrever, revê: o que está bem, o que melhorar e porquê. Sugere em vez de reescrever.
+- Se uma tarefa não tem marca, pergunta de quem é antes de a escrever.
+- Responder a dúvidas sobre uma tarefa 🧑 é ensinar (explicar o conceito, apontar a documentação, dar um exemplo noutro contexto), não entregar a solução.
+
 ## Comandos
 
 O Flutter está em `~/development/flutter/bin` (pode não estar no `PATH` da shell do Claude).
@@ -27,16 +38,19 @@ Antes de dar uma tarefa por terminada: `dart format`, `flutter analyze` e `flutt
 - **Estrutura:** organizada por funcionalidade, em `lib/features/<feature>/`. O que é partilhado vai para `lib/shared/`, e o arranque da app para `lib/app/`.
 - **Idioma:** textos da interface, comentários e nomes de testes em **português de Portugal**. Identificadores do código em inglês.
 
-## Design (inspirado no iOS 26)
+## Design system (DeafSpace)
 
-Usa sempre os componentes partilhados, e não os equivalentes do Material:
+Lê o [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) antes de mexer em interface. Em resumo:
 
-- [`LargeTitlePage`](lib/shared/widgets/large_title_page.dart): todas as páginas de topo (título grande que encolhe para uma barra de vidro).
-- [`GroupedSection`](lib/shared/widgets/grouped_section.dart): listas agrupadas com cantos de 26 px (`AppTheme.cardRadius`).
-- [`Glass`](lib/shared/widgets/glass.dart) / [`GlassNavBar`](lib/shared/widgets/glass_nav_bar.dart): superfícies translúcidas desfocadas.
-- Cores de fundo e de cartões: usa `AppTheme.backgroundColor` e `AppTheme.groupedCardColor`, nunca cores fixas.
-- Sem efeito de onda ao tocar (`NoSplash`) e com transições de página Cupertino.
-- O conteúdo corre por trás da barra flutuante (`extendBody`), por isso as listas precisam de espaço no fim. `LargeTitlePage` já trata disso.
+- **Nunca** escrever cores, espaçamentos, raios ou durações fixos nos widgets. Usar:
+  - `context.tokens.<papel>` para cores ([app_tokens.dart](lib/design_system/tokens/app_tokens.dart));
+  - `AppSpacing`, `AppRadius`, `AppMotion` e `AppGlass` ([app_dimensions.dart](lib/design_system/tokens/app_dimensions.dart)).
+- `AppPalette` (primitivas) não se usa nos widgets, só dentro de `AppTokens`.
+- Os tokens espelham as variáveis do ficheiro Figma "Talking Hands — Design System". Muda primeiro no Figma e depois no código.
+- Uma cor de texto nova obriga a acrescentar o par a `AppTokens.textPairs`: o teste de contraste exige 4.5:1.
+- Componentes em `lib/design_system/components/`: `LargeTitlePage` (todas as páginas de topo), `GroupedSection`, `Glass` e `GlassNavBar`.
+- Fonte Lexend, incluída em `assets/fonts/lexend/`. Usar os estilos do `TextTheme`.
+- As animações respeitam `MediaQuery.disableAnimationsOf`.
 
 Para rever alterações visuais, usa a skill `/screens`.
 

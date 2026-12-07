@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:talking_hands/design_system/components/glass_nav_bar.dart';
 import 'package:talking_hands/features/dictionary/dictionary_page.dart';
 import 'package:talking_hands/features/home/home_page.dart';
 import 'package:talking_hands/features/settings/settings_page.dart';
-import 'package:talking_hands/shared/widgets/glass_nav_bar.dart';
 
 abstract final class Routes {
   static const home = '/';

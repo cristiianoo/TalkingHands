@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:talking_hands/shared/widgets/grouped_section.dart';
-import 'package:talking_hands/shared/widgets/large_title_page.dart';
+import 'package:talking_hands/design_system/components/grouped_section.dart';
+import 'package:talking_hands/design_system/components/large_title_page.dart';
 
 /// Provisório: lista do alfabeto só para dar conteúdo ao scroll.
 /// Na Fase 2 passa a ler os gestos da base de dados.

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:talking_hands/app/app.dart';
 import 'package:talking_hands/app/theme.dart';
-import 'package:talking_hands/shared/widgets/glass_nav_bar.dart';
+import 'package:talking_hands/design_system/components/glass_nav_bar.dart';
 
 Future<ProviderContainer> _pumpApp(WidgetTester tester) async {
   final container = ProviderContainer();
@@ -37,10 +37,10 @@ void main() {
     await _pumpApp(tester);
 
     await _tapTab(tester, 'Gestuário');
-    expect(find.text('LETRAS'), findsOneWidget);
+    expect(find.text('Letras'), findsOneWidget);
 
     await _tapTab(tester, 'Definições');
-    expect(find.text('APARÊNCIA'), findsOneWidget);
+    expect(find.text('Aparência'), findsOneWidget);
   });
 
   testWidgets('escolher o modo escuro atualiza o tema', (tester) async {

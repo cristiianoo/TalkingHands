@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:talking_hands/app/app.dart';
 import 'package:talking_hands/app/theme.dart';
-import 'package:talking_hands/shared/widgets/glass_nav_bar.dart';
+import 'package:talking_hands/design_system/components/glass_nav_bar.dart';
 
 const _out = String.fromEnvironment('SCREENS_OUT');
 
@@ -38,12 +38,21 @@ Future<void> _loadFonts() async {
     await loader.load();
   }
 
-  await load('Roboto', [
-    'Roboto-Regular.ttf',
-    'Roboto-Medium.ttf',
-    'Roboto-Bold.ttf',
-  ]);
   await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
+
+  // Fonte da app (assets/fonts). Caminho relativo à raiz do projeto, que é
+  // a pasta de trabalho do `flutter test`.
+  final lexend = FontLoader('Lexend');
+  for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    lexend.addFont(
+      Future.value(
+        ByteData.sublistView(
+          File('assets/fonts/lexend/Lexend-$w.ttf').readAsBytesSync(),
+        ),
+      ),
+    );
+  }
+  await lexend.load();
 }
 
 void main() {

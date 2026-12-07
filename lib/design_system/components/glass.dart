@@ -1,6 +1,8 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:talking_hands/design_system/tokens/app_dimensions.dart';
+import 'package:talking_hands/design_system/tokens/app_tokens.dart';
 
 /// Superfície translúcida com desfoque do que está por trás ("vidro fosco").
 ///
@@ -11,8 +13,8 @@ class Glass extends StatelessWidget {
     required this.child,
     super.key,
     this.borderRadius = BorderRadius.zero,
-    this.blur = 24,
-    this.tintOpacity = 0.6,
+    this.blur = AppGlass.blur,
+    this.tintOpacity = AppGlass.barTint,
     this.border,
   });
 
@@ -27,7 +29,7 @@ class Glass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final t = context.tokens;
 
     return ClipRRect(
       borderRadius: borderRadius,
@@ -35,7 +37,7 @@ class Glass extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: scheme.surfaceContainer.withValues(alpha: tintOpacity),
+            color: t.surface.withValues(alpha: tintOpacity),
             borderRadius: borderRadius,
             border: border,
           ),

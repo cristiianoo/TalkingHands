@@ -15,7 +15,7 @@ Reescrita completa, em Flutter, do projeto original de PAP (2024, feito em Flutt
 
 | Camada | Escolha | Porquê |
 |---|---|---|
-| UI | Flutter + Material 3 | Android e iOS a partir do mesmo código |
+| UI | Flutter + design system próprio ([DeafSpace](DESIGN_SYSTEM.md)) | Android e iOS a partir do mesmo código |
 | Estado | Riverpod | Testável e sem `BuildContext` na lógica |
 | Navegação | go_router | Deep links (por exemplo, `/gesto/amarelo`) |
 | Dados locais | Drift (SQLite) | Pesquisa rápida, funciona offline, migrações |
@@ -24,12 +24,28 @@ Reescrita completa, em Flutter, do projeto original de PAP (2024, feito em Flutt
 
 ## Roadmap
 
-- [x] **Fase 0 – Fundações**: projeto Flutter, lint, CI (GitHub Actions), estrutura de pastas
-- [ ] **Fase 1 – Modelo de dados**: `Sign`, `Category`, `Media`; importação de um pacote JSON de exemplo
-- [ ] **Fase 2 – Gestuário**: listas, pesquisa sem acentos ("mae" encontra "mãe"), filtros, ecrã de detalhe com vídeo
-- [ ] **Fase 3 – Aprender**: lições, exercícios (vídeo → palavra, palavra → vídeo), algoritmo de repetição espaçada
-- [ ] **Fase 4 – Polimento**: onboarding, tema claro/escuro, palavra do dia, ecrã sobre a LGP e créditos
-- [ ] **Fase 5 – Publicação**: ícone, capturas de ecrã, política de privacidade, Play Store
+Legenda: 🧑 escrito pelo Cristiano · 🤖 escrito pelo Claude · 🤝 juntos
+
+- [x] **Fase 0 – Fundações**: projeto Flutter, lint, CI, navegação e visual inspirado no iOS 26
+- [ ] **Design system**
+  - [x] 🤝 Identidade nova: **DeafSpace** (vídeo sobre uma "parede" verde-azulada que contrasta com qualquer tom de pele; interface mate; a cor quente é a "luz" da ação principal)
+  - [x] 🤖 Tokens: variáveis no Figma, `AppTokens`, `contrastRatio`, dimensões, Lexend e widgets sem números fixos ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)). Ficou com o Claude a pedido do Cristiano; as tarefas 🧑 seguintes mantêm-se
+  - [ ] 🤖 `AppButton` (exemplo do padrão), `SearchField`, `VideoFrame` · 🧑 `AppCard`, `AppChip`, `ProgressBar`, `AnswerOption`, `EmptyState`, `StreakBadge`
+  - [ ] 🤖 Catálogo em `/dev/catalogo` (só em debug) · 🧑 entrada no catálogo para cada componente
+- [ ] **Fase 1 – Dados**: 🤖 esquema Drift e migrações · 🧑 `normalizeForSearch()` e leitura do JSON de conteúdo
+- [ ] **Fase 2 – Gestuário + favoritos**: 🤖 componente de vídeo e rota de detalhe · 🧑 lista, pesquisa, filtros e favoritos
+- [ ] **Fase 3 – Aprender**: 🤖 fluxo da lição · 🧑 repetição espaçada (SM-2), exercícios nos 2 sentidos, ecrã de exercício
+- [ ] **Fase 4 – Progresso + palavra do dia**: 🤖 guardar definições, notificações · 🧑 palavra do dia, sequência de dias, ecrã de progresso
+- [ ] **Fase 5 – Publicação** 🤝: ícone, capturas, política de privacidade, Play Store
+
+### O que muda em relação à PAP
+
+- Os níveis fixos de 3 perguntas passam a lições com repetição espaçada.
+- Exercícios nos dois sentidos: vídeo → palavra e palavra → vídeo.
+- Novos: favoritos, sequência de dias e estatísticas.
+- A palavra do dia passa a um único cartão (sem os separadores dia/mês/dia da semana).
+- Um só ecrã de boas-vindas em vez de 4 ecrãs de introdução.
+- Nova identidade visual, com um design system documentado no Figma.
 
 ## Conteúdo
 

@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:talking_hands/shared/widgets/glass.dart';
+import 'package:talking_hands/design_system/components/glass.dart';
+import 'package:talking_hands/design_system/tokens/app_dimensions.dart';
+import 'package:talking_hands/design_system/tokens/app_tokens.dart';
 
 class GlassNavItem {
   const new({
@@ -30,58 +32,58 @@ class GlassNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
+  /// Altura da barra: 64 dá alvos de toque bem acima dos 48 dp mínimos.
   static const _height = 64.0;
-  static const _radius = BorderRadius.all(Radius.circular(_height / 2));
+  static const _maxWidth = 420.0;
+  static const _radius = BorderRadius.all(Radius.circular(AppRadius.pill));
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final t = context.tokens;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
     return SafeArea(
       top: false,
-      minimum: const EdgeInsets.only(bottom: 12),
+      minimum: const EdgeInsets.only(bottom: AppSpacing.m),
       child: Center(
         heightFactor: 1,
         child: Container(
-          constraints: const BoxConstraints(maxWidth: 420),
-          margin: const EdgeInsets.symmetric(horizontal: 24),
+          constraints: const BoxConstraints(maxWidth: _maxWidth),
+          margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
           decoration: BoxDecoration(
             borderRadius: _radius,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
-                blurRadius: 30,
-                offset: const Offset(0, 6),
+                color: t.textPrimary.withValues(alpha: 0.10),
+                blurRadius: AppSpacing.xxl,
+                offset: const Offset(0, AppSpacing.s),
               ),
             ],
           ),
           child: Glass(
             borderRadius: _radius,
-            tintOpacity: 0.45,
-            border: Border.all(
-              color: scheme.outlineVariant.withValues(alpha: 0.5),
-              width: 0.5,
-            ),
+            border: Border.all(color: t.outline, width: 0.5),
             child: SizedBox(
               height: _height,
               child: Padding(
-                padding: const EdgeInsets.all(5),
+                padding: const EdgeInsets.all(AppSpacing.xs),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final itemWidth = constraints.maxWidth / items.length;
                     return Stack(
                       children: [
                         AnimatedPositioned(
-                          duration: const Duration(milliseconds: 420),
-                          // Ligeiro "overshoot" a imitar uma mola.
-                          curve: Curves.easeOutBack,
+                          duration: reduceMotion
+                              ? Duration.zero
+                              : AppMotion.emphasized,
+                          curve: AppMotion.spring,
                           left: itemWidth * currentIndex,
                           top: 0,
                           bottom: 0,
                           width: itemWidth,
                           child: DecoratedBox(
                             decoration: BoxDecoration(
-                              color: scheme.primary.withValues(alpha: 0.14),
+                              color: t.primary.withValues(alpha: 0.16),
                               borderRadius: _radius,
                             ),
                           ),
@@ -124,9 +126,8 @@ class _NavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = selected
-        ? theme.colorScheme.primary
-        : theme.colorScheme.onSurfaceVariant;
+    final t = context.tokens;
+    final color = selected ? t.primary : t.textSecondary;
 
     return Semantics(
       button: true,
@@ -140,7 +141,7 @@ class _NavButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
+              duration: AppMotion.fast,
               child: Icon(
                 selected ? item.selectedIcon : item.icon,
                 key: ValueKey(selected),
@@ -148,7 +149,7 @@ class _NavButton extends StatelessWidget {
                 size: 24,
               ),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: AppSpacing.xs / 2),
             Text(
               item.label,
               style: theme.textTheme.labelSmall?.copyWith(

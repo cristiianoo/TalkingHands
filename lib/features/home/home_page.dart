@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:talking_hands/shared/widgets/grouped_section.dart';
-import 'package:talking_hands/shared/widgets/large_title_page.dart';
+import 'package:talking_hands/design_system/components/grouped_section.dart';
+import 'package:talking_hands/design_system/components/large_title_page.dart';
 
 class HomePage extends StatelessWidget {
   const new({super.key});
