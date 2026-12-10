@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:talking_hands/design_system/catalog/catalog_page.dart';
 import 'package:talking_hands/design_system/components/glass_nav_bar.dart';
 import 'package:talking_hands/features/dictionary/dictionary_page.dart';
 import 'package:talking_hands/features/home/home_page.dart';
@@ -10,6 +12,9 @@ abstract final class Routes {
   static const home = '/';
   static const dictionary = '/gestuario';
   static const settings = '/definicoes';
+
+  /// Catálogo do design system. Só existe em debug.
+  static const catalog = '/dev/catalogo';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -47,6 +52,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      // Fora da shell: ecrã inteiro, sem a barra de separadores. Em release
+      // a rota nem existe (kDebugMode é uma constante: o código é removido).
+      if (kDebugMode)
+        GoRoute(
+          path: Routes.catalog,
+          builder: (context, state) => const CatalogPage(),
+        ),
     ],
   );
   ref.onDispose(router.dispose);

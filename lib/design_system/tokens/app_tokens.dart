@@ -102,6 +102,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     'success / surface': (success, surface),
     'danger / surface': (danger, surface),
     'primary / surface': (primary, surface),
+    'primary / background': (primary, background),
   };
 
   @override

@@ -4,7 +4,7 @@ O Talking Hands ensina uma língua que se **vê**. O design system parte daí: a
 
 A identidade baseia-se nas [diretrizes DeafSpace](https://gallaudet.edu/campus-design-and-planning/deafspace/) da Universidade Gallaudet, criadas para espaços pensados por e para pessoas surdas.
 
-- **Fonte de verdade visual:** Figma, ficheiro [Talking Hands — Design System](https://www.figma.com/design/rgqjXA7nFPpeq37sbqy2kQ). A página *Identidade* tem a direção escolhida; o painel de variáveis tem os tokens.
+- **Fonte de verdade visual:** Figma, ficheiro [Talking Hands — Design System](https://www.figma.com/design/rgqjXA7nFPpeq37sbqy2kQ). A página *Identidade* tem a direção escolhida; o painel de variáveis tem os tokens; a página *Componentes* tem os componentes com as variantes do código (ligados às variáveis, cada um com o nome do ficheiro Dart na descrição) e uma folha de revisão em claro e escuro.
 - **Fonte de verdade no código:** [`lib/design_system/`](lib/design_system/).
 
 ## Princípios
@@ -93,17 +93,28 @@ Estão em [`lib/design_system/components/`](lib/design_system/components/).
 
 | Componente | Usar para |
 |---|---|
+| `AppButton` | Ações. `primary` (cor *luz*, só uma por ecrã), `secondary` (contorno) e `quiet` (só texto). Estados: desativado (`onPressed: null`) e `loading`. **É o exemplo a seguir nos componentes novos** |
+| `AppCard` | Superfície mate com contorno fino. Com `onTap` passa a ser um botão |
+| `AppChip` | Filtros. Selecionado = cor `primary` **e** visto |
+| `ProgressBar` | Progresso de 0 a 1; o leitor de ecrã anuncia a percentagem |
+| `AnswerOption` | Opção de exercício: `idle`, `correct`, `incorrect`, `faded`. Certo/errado com cor, ícone **e** texto. Aceita `media` (exercício palavra → gesto) |
+| `EmptyState` | Ecrã sem conteúdo: título com o estado, mensagem com a saída, ação opcional |
+| `StreakBadge` | Dias seguidos. Na cor *luz* depois de praticar; com "hoje?" enquanto não |
+| `SearchField` | Pesquisa, com botão de limpar só quando há texto e sem corretor |
+| `VideoFrame` | Vídeo do gesto sobre a *parede*, 4:5. `semanticLabel` obrigatório (alternativa em texto) |
 | `LargeTitlePage` | Todas as páginas de topo: título grande que encolhe para uma barra de vidro |
 | `GroupedSection` | Listas agrupadas com título e nota de rodapé opcionais |
 | `GlassNavBar` | A barra de separadores flutuante (só no `router.dart`) |
 | `Glass` | Superfícies translúcidas desfocadas |
 
-Ainda faltam: `AppButton`, `AppCard`, `AppChip`, `ProgressBar`, `AnswerOption`, `SearchField`, `VideoFrame`, `EmptyState` e `StreakBadge` (ver o roadmap no [README](README.md)). Cada componente novo:
+Todos aparecem no **catálogo** (`/dev/catalogo`, só em debug, com entrada em Definições → Desenvolvimento), com troca de tema e de tamanho de texto. A skill `/screens` também o captura.
+
+Cada componente novo:
 
 1. usa apenas tokens, sem cores, tamanhos ou durações fixos;
 2. funciona em claro, em escuro e com o texto a 200%;
 3. tem etiquetas `Semantics` e alvos de toque de 48 dp ou mais;
-4. tem testes e, quando existir, uma entrada no catálogo `/dev/catalogo`.
+4. tem testes e uma entrada em [`catalog_entries.dart`](lib/design_system/catalog/catalog_entries.dart).
 
 ## Acrescentar ou mudar um token
 
