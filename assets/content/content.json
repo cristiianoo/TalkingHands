@@ -1,0 +1,412 @@
+{
+  "_comment": "Conteúdo PROVISÓRIO para desenvolvimento: só palavras, sem vídeos nem descrições dos gestos. O conteúdo real (vídeos) não entra no repositório.",
+  "version": 1,
+  "categories": [
+    {
+      "id": "letras",
+      "name": "Letras"
+    },
+    {
+      "id": "numeros",
+      "name": "Números"
+    },
+    {
+      "id": "cores",
+      "name": "Cores"
+    },
+    {
+      "id": "familia",
+      "name": "Família"
+    },
+    {
+      "id": "cumprimentos",
+      "name": "Cumprimentos"
+    },
+    {
+      "id": "dias-da-semana",
+      "name": "Dias da semana"
+    }
+  ],
+  "signs": [
+    {
+      "id": "letra-a",
+      "word": "A",
+      "category": "letras"
+    },
+    {
+      "id": "letra-b",
+      "word": "B",
+      "category": "letras"
+    },
+    {
+      "id": "letra-c",
+      "word": "C",
+      "category": "letras"
+    },
+    {
+      "id": "letra-d",
+      "word": "D",
+      "category": "letras"
+    },
+    {
+      "id": "letra-e",
+      "word": "E",
+      "category": "letras"
+    },
+    {
+      "id": "letra-f",
+      "word": "F",
+      "category": "letras"
+    },
+    {
+      "id": "letra-g",
+      "word": "G",
+      "category": "letras"
+    },
+    {
+      "id": "letra-h",
+      "word": "H",
+      "category": "letras"
+    },
+    {
+      "id": "letra-i",
+      "word": "I",
+      "category": "letras"
+    },
+    {
+      "id": "letra-j",
+      "word": "J",
+      "category": "letras"
+    },
+    {
+      "id": "letra-k",
+      "word": "K",
+      "category": "letras"
+    },
+    {
+      "id": "letra-l",
+      "word": "L",
+      "category": "letras"
+    },
+    {
+      "id": "letra-m",
+      "word": "M",
+      "category": "letras"
+    },
+    {
+      "id": "letra-n",
+      "word": "N",
+      "category": "letras"
+    },
+    {
+      "id": "letra-o",
+      "word": "O",
+      "category": "letras"
+    },
+    {
+      "id": "letra-p",
+      "word": "P",
+      "category": "letras"
+    },
+    {
+      "id": "letra-q",
+      "word": "Q",
+      "category": "letras"
+    },
+    {
+      "id": "letra-r",
+      "word": "R",
+      "category": "letras"
+    },
+    {
+      "id": "letra-s",
+      "word": "S",
+      "category": "letras"
+    },
+    {
+      "id": "letra-t",
+      "word": "T",
+      "category": "letras"
+    },
+    {
+      "id": "letra-u",
+      "word": "U",
+      "category": "letras"
+    },
+    {
+      "id": "letra-v",
+      "word": "V",
+      "category": "letras"
+    },
+    {
+      "id": "letra-w",
+      "word": "W",
+      "category": "letras"
+    },
+    {
+      "id": "letra-x",
+      "word": "X",
+      "category": "letras"
+    },
+    {
+      "id": "letra-y",
+      "word": "Y",
+      "category": "letras"
+    },
+    {
+      "id": "letra-z",
+      "word": "Z",
+      "category": "letras"
+    },
+    {
+      "id": "numero-0",
+      "word": "0",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-1",
+      "word": "1",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-2",
+      "word": "2",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-3",
+      "word": "3",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-4",
+      "word": "4",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-5",
+      "word": "5",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-6",
+      "word": "6",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-7",
+      "word": "7",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-8",
+      "word": "8",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-9",
+      "word": "9",
+      "category": "numeros"
+    },
+    {
+      "id": "numero-10",
+      "word": "10",
+      "category": "numeros"
+    },
+    {
+      "id": "amarelo",
+      "word": "Amarelo",
+      "category": "cores"
+    },
+    {
+      "id": "azul",
+      "word": "Azul",
+      "category": "cores"
+    },
+    {
+      "id": "branco",
+      "word": "Branco",
+      "category": "cores"
+    },
+    {
+      "id": "castanho",
+      "word": "Castanho",
+      "category": "cores"
+    },
+    {
+      "id": "cinzento",
+      "word": "Cinzento",
+      "category": "cores"
+    },
+    {
+      "id": "laranja",
+      "word": "Laranja",
+      "category": "cores"
+    },
+    {
+      "id": "preto",
+      "word": "Preto",
+      "category": "cores"
+    },
+    {
+      "id": "rosa",
+      "word": "Rosa",
+      "category": "cores"
+    },
+    {
+      "id": "roxo",
+      "word": "Roxo",
+      "category": "cores"
+    },
+    {
+      "id": "verde",
+      "word": "Verde",
+      "category": "cores"
+    },
+    {
+      "id": "vermelho",
+      "word": "Vermelho",
+      "category": "cores"
+    },
+    {
+      "id": "mae",
+      "word": "Mãe",
+      "category": "familia"
+    },
+    {
+      "id": "pai",
+      "word": "Pai",
+      "category": "familia"
+    },
+    {
+      "id": "irmao",
+      "word": "Irmão",
+      "category": "familia"
+    },
+    {
+      "id": "irma",
+      "word": "Irmã",
+      "category": "familia"
+    },
+    {
+      "id": "avo-feminino",
+      "word": "Avó",
+      "category": "familia"
+    },
+    {
+      "id": "avo-masculino",
+      "word": "Avô",
+      "category": "familia"
+    },
+    {
+      "id": "filho",
+      "word": "Filho",
+      "category": "familia"
+    },
+    {
+      "id": "filha",
+      "word": "Filha",
+      "category": "familia"
+    },
+    {
+      "id": "tio",
+      "word": "Tio",
+      "category": "familia"
+    },
+    {
+      "id": "tia",
+      "word": "Tia",
+      "category": "familia"
+    },
+    {
+      "id": "primo",
+      "word": "Primo",
+      "category": "familia"
+    },
+    {
+      "id": "prima",
+      "word": "Prima",
+      "category": "familia"
+    },
+    {
+      "id": "ola",
+      "word": "Olá",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "adeus",
+      "word": "Adeus",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "bom-dia",
+      "word": "Bom dia",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "boa-tarde",
+      "word": "Boa tarde",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "boa-noite",
+      "word": "Boa noite",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "obrigado",
+      "word": "Obrigado",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "por-favor",
+      "word": "Por favor",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "desculpa",
+      "word": "Desculpa",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "ate-amanha",
+      "word": "Até amanhã",
+      "category": "cumprimentos"
+    },
+    {
+      "id": "segunda-feira",
+      "word": "Segunda-feira",
+      "category": "dias-da-semana"
+    },
+    {
+      "id": "terca-feira",
+      "word": "Terça-feira",
+      "category": "dias-da-semana"
+    },
+    {
+      "id": "quarta-feira",
+      "word": "Quarta-feira",
+      "category": "dias-da-semana"
+    },
+    {
+      "id": "quinta-feira",
+      "word": "Quinta-feira",
+      "category": "dias-da-semana"
+    },
+    {
+      "id": "sexta-feira",
+      "word": "Sexta-feira",
+      "category": "dias-da-semana"
+    },
+    {
+      "id": "sabado",
+      "word": "Sábado",
+      "category": "dias-da-semana"
+    },
+    {
+      "id": "domingo",
+      "word": "Domingo",
+      "category": "dias-da-semana"
+    }
+  ]
+}

@@ -35,8 +35,16 @@ Antes de dar uma tarefa por terminada: `dart format`, `flutter analyze` e `flutt
 - **Lints:** `very_good_analysis`, com linhas até 80 colunas, dependências ordenadas no `pubspec.yaml` e `unawaited(...)` para Futures que não se esperam.
 - **Estado:** Riverpod 3 (`Notifier`/`NotifierProvider`), sem geração de código.
 - **Navegação:** go_router com `StatefulShellRoute.indexedStack` em [lib/app/router.dart](lib/app/router.dart). As rotas ficam em `Routes`, com caminhos em português (`/gestuario`).
-- **Estrutura:** organizada por funcionalidade, em `lib/features/<feature>/`. O que é partilhado vai para `lib/shared/`, e o arranque da app para `lib/app/`.
+- **Estrutura:** organizada por funcionalidade, em `lib/features/<feature>/`. Os dados ficam em `lib/data/`, o design system em `lib/design_system/` e o arranque da app em `lib/app/`.
 - **Idioma:** textos da interface, comentários e nomes de testes em **português de Portugal**. Identificadores do código em inglês.
+
+## Dados (Drift)
+
+- Esquema em [tables.dart](lib/data/database/tables.dart) e consultas em [app_database.dart](lib/data/database/app_database.dart). O `*.g.dart` gerado entra no repositório; a CI confirma que está em dia.
+- **Mudar o esquema:** subir `schemaVersion`, escrever o passo de migração e correr `dart run drift_dev make-migrations`. Isso guarda o esquema em `drift_schemas/` e gera os testes de migração em `test/drift/`.
+- O conteúdo vem de `assets/content/content.json` (provisório, só palavras). É validado por `ContentBundle.parse` e copiado para a base de dados por `ContentImporter`, só quando a `version` sobe.
+- Pesquisa sempre através de `normalizeForSearch` (a coluna `search_key`).
+- Nos testes, usar `AppDatabase(NativeDatabase.memory())` e `databaseProvider.overrideWithValue(...)`.
 
 ## Design system (DeafSpace)
 
@@ -48,7 +56,8 @@ Lê o [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) antes de mexer em interface. Em resum
 - `AppPalette` (primitivas) não se usa nos widgets, só dentro de `AppTokens`.
 - Os tokens espelham as variáveis do ficheiro Figma "Talking Hands — Design System". Muda primeiro no Figma e depois no código.
 - Uma cor de texto nova obriga a acrescentar o par a `AppTokens.textPairs`: o teste de contraste exige 4.5:1.
-- Componentes em `lib/design_system/components/`: `LargeTitlePage` (todas as páginas de topo), `GroupedSection`, `Glass` e `GlassNavBar`.
+- Componentes em `lib/design_system/components/` (lista no DESIGN_SYSTEM.md). O `AppButton` é o exemplo do padrão. Um componente novo precisa de testes e de uma entrada no catálogo (`lib/design_system/catalog/catalog_entries.dart`, rota `/dev/catalogo` só em debug).
+- A Lexend não tem setas nem alguns símbolos (`→` aparece como um quadrado): não os uses em textos da interface.
 - Fonte Lexend, incluída em `assets/fonts/lexend/`. Usar os estilos do `TextTheme`.
 - As animações respeitam `MediaQuery.disableAnimationsOf`.
 

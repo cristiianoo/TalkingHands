@@ -15,6 +15,10 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # O código gerado (Drift) está no repositório: tem de bater certo com
+      # as tabelas. Se esta verificação falhar, corre build_runner e faz commit.
+      - run: dart run build_runner build -d
+      - run: git diff --exit-code -- '*.g.dart'
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test

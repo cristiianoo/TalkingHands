@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Datas guardadas como texto ISO-8601 (legíveis e com fuso horário).
+          store_date_time_values_as_text: true
+          # Usado por `dart run drift_dev make-migrations`.
+          databases:
+            app: lib/data/database/app_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/
